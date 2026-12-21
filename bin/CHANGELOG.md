@@ -6,6 +6,11 @@ This file documents the release history, firmware builds, and corresponding weba
 
 ## 🛠️ Current Development Phase (Under Construction)
 
+### [0.8.0+117] - 2026-12-21
+* Multi-target LTOTA3 bundle for N8R8 and N16R8, with updated firmware and web app.
+* Encrypted, redundant FRAM parameters and provisioning support.
+* The earlier 0.7.0 test bundle was removed because it is incompatible with the new FRAM format.
+
 ### [0.7.0+71] - 2026-08-17
 * **Firmware (ESP32):**
   * empty test file

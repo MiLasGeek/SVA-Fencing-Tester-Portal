@@ -20,7 +20,7 @@ Der Tester benötigt selbst keinen Internetzugang. Er stellt für die lokale Ger
 
 ## Downgrade
 
-Ältere, kompatible Bundles bleiben in [`stable/`](./stable/) verfügbar. Für ein Downgrade wird derselbe Ablauf verwendet. Installiere nur vollständige, ausdrücklich freigegebene OTA-Bundles.
+Ältere Bundles mit dem bisherigen FRAM-Format sind nicht kompatibel und werden nicht mehr angeboten. Installiere nur vollständige, ausdrücklich freigegebene OTA-Bundles.
 
 ## `version.json` für die direkte Aktualisierung
 
