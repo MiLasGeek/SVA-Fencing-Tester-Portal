@@ -6,6 +6,9 @@ This file documents the release history, firmware builds, and corresponding weba
 
 ## 🛠️ Current Development Phase (Under Construction)
 
+### [0.8.1+119] - 2026-12-22
+* Updated multi-target development bundle for N8R8 and N16R8.
+
 ### [0.8.0+117] - 2026-12-21
 * Multi-target LTOTA3 bundle for N8R8 and N16R8, with updated firmware and web app.
 * Encrypted, redundant FRAM parameters and provisioning support.

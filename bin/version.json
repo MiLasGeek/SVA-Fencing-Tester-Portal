@@ -1,13 +1,13 @@
 {
   "project": "SVA-Fencing-Tester",
   "latest_release": {
-    "version": "0.8.0+117",
-    "release_date": "2026-12-21",
+    "version": "0.8.1+119",
+    "release_date": "2026-12-22",
     "type": "Full-Bundle (Firmware + LittleFS)",
     "file_extension": ".ota",
-    "filename": "SVA-Fencing-Tester.develop_0.8.0+117_2026-12-21_13_03.ota",
-    "download_url": "https://raw.githubusercontent.com/MiLasGeek/SVA-Fencing-Tester-Portal/main/bin/stable/SVA-Fencing-Tester.develop_0.8.0%2B117_2026-12-21_13_03.ota",
-    "sha256": "2dd30b8282cf3eee2a23aae7acb626b8963b7b0bc0ee5a07f97eec3cc66cb16e",
-    "changelog": "Development build 0.8.0+117 for N8R8 and N16R8, including encrypted FRAM parameters and updated web app. Earlier OTA builds are not compatible with the new FRAM format."
+    "filename": "SVA-Fencing-Tester.develop_0.8.1+119_2026-12-22_14_17.ota",
+    "download_url": "https://raw.githubusercontent.com/MiLasGeek/SVA-Fencing-Tester-Portal/main/bin/stable/SVA-Fencing-Tester.develop_0.8.1%2B119_2026-12-22_14_17.ota",
+    "sha256": "b27e603fc5f488859340668b372059ea983694fcc3ecad8f4227ba20bb9cebe5",
+    "changelog": "Development build 0.8.1+119 for N8R8 and N16R8 with updated firmware and web app. Earlier OTA builds are not compatible with the new FRAM format."
   }
 }
