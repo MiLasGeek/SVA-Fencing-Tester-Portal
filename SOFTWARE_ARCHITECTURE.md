@@ -58,6 +58,14 @@ Zur Maximierung der transienten Erfassungsrate (860 Hz) arbeitet die Firmware ni
 
 ---
 
+### Ratiometrische Widerstandsmessung und R0-Kalibrierung
+
+Die Firmware berechnet den Widerstand aus dem Verhältnis der Spannungen am Messpfad und am Referenzwiderstand. Bei Rev4 kommen 400-Ω-Referenzwiderstände mit 0,1 % Toleranz und eine getrennte Spannungsabnahme zum Einsatz. Die R0-Kalibrierung erfasst die Eigenwiderstände der einzelnen Messpfade; Hin- und Rückrichtung werden wegen ihrer unterschiedlichen Schalt- und Leiterplattenpfade getrennt berücksichtigt.
+
+Der ADC-Messbereich wird passend zur Spannung gewählt. Bei kleinen Widerständen ermöglicht der empfindliche Bereich eine rechnerisch deutlich feinere interne Schrittweite als 0,1 Ω. Unter der vereinfachten Annahme von 4,00 V am Spannungsteiler und der aktuellen Bereichswahl bleibt die nominelle interne ADC-Schrittweite auch bis etwa 1 kΩ unter 0,1 Ω. Das beschreibt die Auflösung, nicht die absolute Messgenauigkeit.
+
+Aufgrund der Referenzwiderstände, der ratiometrischen Messung und der R0-Korrektur wird der absolute Messfehler im vorgesehenen Messbereich auf etwa 1 % oder weniger geschätzt. Dies ist eine technische Abschätzung, keine durch Vergleichsmessungen verifizierte Gerätespezifikation; insbesondere nahe 0 Ω können additive Fehler eine rein prozentuale Angabe bestimmen. Die bisherigen Vorserienerfahrungen zeigten keinen nennenswerten ADC-Offset oder Bedarf für eine erneute Kalibrierung. Die langfristige Stabilität ist noch durch weitere Vergleichsmessungen zu bestätigen.
+
 ### 9. Hochauflösende Einzelpaar-Abtastung (Sub-Matrix-Modus)
 Neben dem universellen N-zu-N-Gesamtscan unterstützt die Firmware die gezielte Reduktion der Schaltmatrix auf isolierte Einzelpaar-Prüfungen (z. B. dediziert A1-A2 oder B2-C1). Durch den vollständigen Entfall von Multiplexer-Umschaltzeiten (ADG707) und PGA-Registeranpassungen wird die transiente Abtastrate des 16-Bit-ADC (ADS1115) exakt auf den Zielkanal konzentriert. Dies maximiert die zeitliche Auflösung zur Detektion von Mikrosekunden-Kabelbrüchen unter mechanischer Last (Biegetest), während der Isolations- und Verbindungsstatus des Paares parallel autark abgeleitet wird.
 

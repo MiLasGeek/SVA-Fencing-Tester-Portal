@@ -7,6 +7,7 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 ### 🔬 Messtechnik & Diagnose-Performance
 * **860-Hz-Echtzeit-Sampling:** Ultra-hochfrequente Abtastung zur lückenlosen Erfassung transienter Wackelkontakte im Millisekundenbereich.
 * **Dualer Messbereich (0,01 Ω bis 10 MΩ):** Hochpräzise Durchgangsprüfung ($< 10\,\Omega$ mit $0,01\,\Omega$ Auflösung) und hochohmige Isolationsüberwachung ($> 500\,\text{k}\Omega$) in einer einzigen Matrix.
+* **Präzise Widerstandsmessung:** Ratiometrische Messung mit 0,1-%-Referenzwiderständen bei Rev4 und individueller R0-Kalibrierung der Messpfade. Die interne ADC-Auflösung ist im niederohmigen Bereich feiner als 0,1 Ω; Messauflösung und absolute Genauigkeit sind unterschiedliche Eigenschaften.
 * **Prädiktiver Matrix-Scan:** Graphentheoretische Transitivitäts-Reduktion zur drastischen Verkürzung der physischen Abfragezyklen der N-zu-N-Kreuzmatrix.
 * **Sub-Matrix-Paarprüfung:** Gezielte Fokussierung der vollen ADC-Abtastrate auf ein einzelnes Adernpaar (z. B. A1-A2) zur dedizierten, hochauflösenden Fehlersuche.
 * **Flankengesteuerte Trigger-Engine:** Speicheroszilloskop-Modus für Waffenspitzen (Öffner/Schließer) mit frei einstellbarem Pre- und Post-Trigger-Verhältnis ($X\,\%$) im Live-Chart.
