@@ -11,7 +11,7 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 * **Präzise Widerstandsmessung:** Ratiometrische Messung mit 0,1-%-Referenzwiderständen bei Rev4 und individueller R0-Kalibrierung der Messpfade. Die interne ADC-Auflösung ist im niederohmigen Bereich feiner als 0,1 Ω; Messauflösung und absolute Genauigkeit sind unterschiedliche Eigenschaften.
 * **N-zu-N-Messmatrix:** Die Matrix prüft die Verbindungen zwischen den Anschlüssen und stellt Widerstandswerte dar. Dadurch lassen sich Durchgang, Isolation und Querverbindungen anhand ihrer gemessenen Widerstände beurteilen; die Anzeigeauflösung passt sich dem Widerstandsbereich an.
 * **Prädiktiver Matrix-Scan:** Graphentheoretische Transitivitäts-Reduktion zur drastischen Verkürzung der physischen Abfragezyklen der N-zu-N-Kreuzmatrix.
-* **Sub-Matrix-Paarprüfung:** Gezielte Fokussierung der vollen ADC-Abtastrate auf ein einzelnes Adernpaar (z. B. A1-A2) zur dedizierten, hochauflösenden Fehlersuche.
+* **Sub-Matrix-Paarprüfung:** Gezielte Messung eines einzelnen Adernpaars (z. B. A1–A2). Im Schnellmodus kann nach der Bereichswahl eine Wandlung je Messwert ausreichen: Die zweite Spannung wird aus einer zuvor erfassten Gesamtspannung berechnet. Der ADC ist auf 860 Wandlungen pro Sekunde eingestellt; der tatsächliche Durchsatz hängt vom Messablauf ab.
 * **Flankengesteuerte Trigger-Engine:** Speicheroszilloskop-Modus für Waffenspitzen (Öffner/Schließer) mit frei einstellbarem Pre- und Post-Trigger-Verhältnis ($X\,\%$) im Live-Chart.
 
 ---
