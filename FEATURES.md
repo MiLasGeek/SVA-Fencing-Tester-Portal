@@ -5,7 +5,7 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 ---
 
 ### 🔬 Messtechnik & Diagnose-Performance
-* **860-Hz-Echtzeit-Sampling:** Ultra-hochfrequente Abtastung zur lückenlosen Erfassung transienter Wackelkontakte im Millisekundenbereich.
+* **Schnelle Messwerterfassung:** Der ADC arbeitet mit bis zu 860 Wandlungen pro Sekunde. Die tatsächliche Aktualisierungsrate eines Messpfads hängt vom Messmodus und den abgefragten Pfaden ab; Ereignisse zwischen Messungen werden nicht garantiert erfasst.
 * **Durchgangs- und Isolationsprüfung:** Niederohmige Durchgangsprüfung und hochohmige Isolationsüberwachung in einer einzigen Matrix. Die Widerstandsanzeige reicht bis 2 MΩ.
 * **Abgestufte Isolationsanzeige:** Ab 10 kΩ wird die Anzeigeauflösung schrittweise gröber; ab 1 MΩ beträgt die Anzeigeschrittweite 100 kΩ. So steht bei der Isolationsprüfung eine gut ablesbare Einschätzung im Vordergrund.
 * **Präzise Widerstandsmessung:** Ratiometrische Messung mit 0,1-%-Referenzwiderständen bei Rev4 und individueller R0-Kalibrierung der Messpfade. Die interne ADC-Auflösung ist im niederohmigen Bereich feiner als 0,1 Ω; Messauflösung und absolute Genauigkeit sind unterschiedliche Eigenschaften.
@@ -17,11 +17,13 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 ---
 
 ### 🎨 Visuelle UI/UX & Bedienkomfort
-* **Asymmetrisches Fading (Fehler-Verstärker):** Visuelle Hold-Streckung für Mikrosekunden-Fehler (sofortiges hartes Rot bei Defekt, weiches Fade-out nach Stabilisierung). Abklingzeit einstellbar (*Off / Fast / Medium / Slow*).
+* **Hold und Fading:** Erkannte kurzzeitige Zustände bleiben je nach Einstellung länger sichtbar und klingen anschließend aus. Das erleichtert die Fehlersuche bei bewegten Kabeln und Kontakten.
 * **Topologie-identische Netz-Matrix:** 1:1 grafisches Abbild der physischen Buchsen auf dem Display. Kurzschlüsse und Adernvertauschungen werden als dynamische, farbcodierte Spline-Bögen direkt visualisiert.
 * **Duale Skalierungs-Balken mit Peak-Hold:** Lineare Anzeige für Durchgang und logarithmische, invers gefüllte Darstellung für Isolation inklusive dauerhafter Schlechtwert-Markierung.
 * **Flow-Free Gestensteuerung:** Intuitive Navigation in einer horizontalen UI-Landschaft via Wischen, Touch-Bereichen und Long-Clicks – optimiert für die Bedienung in der Halle.
 * **FIE-Preset-Transparenz:** Anzeige des aktiven Regelwerks im Display. Das Gerät prüft die Authentizität des FIE-Presets.
+
+Die Netzansicht gibt zunächst einen Überblick über die Anschlüsse und ihre Verbindungen. Für die gezielte Fehlersuche lässt sich im Kabeltest ein einzelnes Paar auswählen und sein Verlauf betrachten. Bei Florett und Degen unterstützt die Triggeransicht die Untersuchung des Schaltverhaltens vor und nach einem erkannten Zustandswechsel. Die Live-Ansicht im Browser bietet ebenfalls den Einzelpaar- und den Trigger-Modus.
 
 ---
 

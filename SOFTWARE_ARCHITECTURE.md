@@ -52,9 +52,9 @@ Die Firmware führt beim Systemstart einen automatischen Peripheriescan durch un
 ---
 
 ### 8. Prädiktiver N-zu-N-Matrix-Optimierungsalgorithmus (Transitive Reduktion)
-Zur Maximierung der transienten Erfassungsrate (860 Hz) arbeitet die Firmware nicht mit einem statischen, sequenziellen Durchlaufen aller Kreuzungspunkte, sondern implementiert eine dynamische, graphentheoretische Matrix-Reduktion zur Laufzeit:
+Die Firmware optimiert die Abfrage der Matrix dynamisch. Der ADC unterstützt bis zu 860 Wandlungen pro Sekunde; die tatsächliche Abtastrate je Messpfad hängt vom Messablauf ab:
 * **Transitive Zustandsschlussfolgerung:** Der Algorithmus nutzt die mathematische Transitivität und den historisch ermittelten Systemzustand (Kopplung vs. Isolation), um redundante Messzyklen logisch zu eliminieren. Wird eine niederohmige FIE-Verbindung zwischen Knoten $A_1$ und $A_2$ detektiert sowie eine Isolation zwischen $B_1$ und $A_1$ nachgewiesen, schlussfolgert die State-Machine prädiktiv die Isolation zwischen $B_1$ und $A_2$. Ist zudem $B_1$ mit $B_2$ verbunden, wird die Isolation von $B_2$ zu $A_1$ und $A_2$ rein mathematisch verifiziert, ohne den physischen Messkanal abzufragen.
-* **Präventive PGA-Vorselektion:** Basierend auf dem prädiktiv erwarteten Zustand steuert die Firmware das Register des internen Signalverstärkers (PGA) des ADS1115 vorausschauend an. Dies eliminiert Einschwingzeiten (Settling Times) und Sättigungs-Artefakte (Clipping) beim Kanalwechsel vollständig, wodurch die physikalische Zykluszeit auf das absolute Minimum komprimiert wird.
+* **PGA-Bereichswahl:** Die Firmware wählt den Messbereich abhängig vom Messzustand und der anliegenden Spannung. Dadurch kann sie für den jeweiligen Messpfad einen geeigneten Bereich verwenden.
 
 ---
 
@@ -69,7 +69,7 @@ Bei der Isolationsprüfung passt die Oberfläche die Anzeigeauflösung dem Wider
 Aufgrund der Referenzwiderstände, der ratiometrischen Messung und der R0-Korrektur wird der absolute Messfehler im vorgesehenen Messbereich auf etwa 1 % oder weniger geschätzt. Dies ist eine technische Abschätzung, keine durch Vergleichsmessungen verifizierte Gerätespezifikation; insbesondere nahe 0 Ω können additive Fehler eine rein prozentuale Angabe bestimmen. Die bisherigen Vorserienerfahrungen zeigten keinen nennenswerten ADC-Offset oder Bedarf für eine erneute Kalibrierung. Die langfristige Stabilität ist noch durch weitere Vergleichsmessungen zu bestätigen.
 
 ### 9. Hochauflösende Einzelpaar-Abtastung (Sub-Matrix-Modus)
-Neben dem universellen N-zu-N-Gesamtscan unterstützt die Firmware die gezielte Reduktion der Schaltmatrix auf isolierte Einzelpaar-Prüfungen (z. B. dediziert A1-A2 oder B2-C1). Durch den vollständigen Entfall von Multiplexer-Umschaltzeiten (ADG707) und PGA-Registeranpassungen wird die transiente Abtastrate des 16-Bit-ADC (ADS1115) exakt auf den Zielkanal konzentriert. Dies maximiert die zeitliche Auflösung zur Detektion von Mikrosekunden-Kabelbrüchen unter mechanischer Last (Biegetest), während der Isolations- und Verbindungsstatus des Paares parallel autark abgeleitet wird.
+Neben dem N-zu-N-Gesamtscan unterstützt die Firmware die gezielte Prüfung eines einzelnen Anschlusspaars, beispielsweise A1–A2 oder B2–C1. Die Konzentration auf einen Pfad erleichtert die Beobachtung von Widerstandsänderungen beim Bewegen eines Kabels. Die mögliche zeitliche Auflösung hängt vom Messablauf ab; eine lückenlose Erfassung beliebig kurzer Unterbrechungen ist nicht zugesichert.
 
 ---
 
