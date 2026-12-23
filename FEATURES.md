@@ -9,6 +9,7 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 * **Durchgangs- und Isolationsprüfung:** Niederohmige Durchgangsprüfung und hochohmige Isolationsüberwachung in einer einzigen Matrix. Die Widerstandsanzeige reicht bis 2 MΩ.
 * **Abgestufte Isolationsanzeige:** Ab 10 kΩ wird die Anzeigeauflösung schrittweise gröber; ab 1 MΩ beträgt die Anzeigeschrittweite 100 kΩ. So steht bei der Isolationsprüfung eine gut ablesbare Einschätzung im Vordergrund.
 * **Präzise Widerstandsmessung:** Ratiometrische Messung mit 0,1-%-Referenzwiderständen bei Rev4 und individueller R0-Kalibrierung der Messpfade. Die interne ADC-Auflösung ist im niederohmigen Bereich feiner als 0,1 Ω; Messauflösung und absolute Genauigkeit sind unterschiedliche Eigenschaften.
+* **N-zu-N-Messmatrix:** Die Matrix prüft die Verbindungen zwischen den Anschlüssen und stellt Widerstandswerte dar. Dadurch lassen sich Durchgang, Isolation und Querverbindungen anhand ihrer gemessenen Widerstände beurteilen; die Anzeigeauflösung passt sich dem Widerstandsbereich an.
 * **Prädiktiver Matrix-Scan:** Graphentheoretische Transitivitäts-Reduktion zur drastischen Verkürzung der physischen Abfragezyklen der N-zu-N-Kreuzmatrix.
 * **Sub-Matrix-Paarprüfung:** Gezielte Fokussierung der vollen ADC-Abtastrate auf ein einzelnes Adernpaar (z. B. A1-A2) zur dedizierten, hochauflösenden Fehlersuche.
 * **Flankengesteuerte Trigger-Engine:** Speicheroszilloskop-Modus für Waffenspitzen (Öffner/Schließer) mit frei einstellbarem Pre- und Post-Trigger-Verhältnis ($X\,\%$) im Live-Chart.
