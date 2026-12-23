@@ -71,6 +71,8 @@ Aufgrund der Referenzwiderstände, der ratiometrischen Messung und der R0-Korrek
 ### 9. Hochauflösende Einzelpaar-Abtastung (Sub-Matrix-Modus)
 Neben dem N-zu-N-Gesamtscan unterstützt die Firmware die gezielte Prüfung eines einzelnen Anschlusspaars, beispielsweise A1–A2 oder B2–C1. Im Schnellmodus nutzt sie eine zuvor erfasste Gesamtspannung und berechnet daraus die jeweils zweite Teilspannung. Bei passendem PGA-Bereich genügt so eine ADC-Wandlung je Messwert; eine weitere Messung oder Bereichswahl ist nicht bei jedem Wert nötig. Der ADC ist auf 860 Wandlungen pro Sekunde eingestellt. Im Präzisionsmodus werden die Teilspannungen getrennt gemessen; die erreichbare Messwertrate hängt vom Ablauf ab. Die Konzentration auf einen Pfad erleichtert die Beobachtung von Widerstandsänderungen beim Bewegen eines Kabels; beliebig kurze Unterbrechungen werden nicht garantiert erfasst.
 
+**Vorgesehener Dual-ADC-Modus:** Rev4 bietet einen optionalen zweiten ADS1115, der in Geräten der ersten handbestückten Serie vorhanden ist. Die automatische Erkennung und parallele Messung beider ADCs sind als Erweiterung vorgesehen; im aktuellen Firmwarestand wird ein ADC für die Messung verwendet.
+
 ---
 
 ### 10. Flankengesteuerte transiente Trigger-Engine & Pre-/Post-Speicherung
