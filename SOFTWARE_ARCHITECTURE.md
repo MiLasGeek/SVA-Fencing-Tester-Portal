@@ -118,7 +118,7 @@ Die Firmware prüft die Authentizität von FIE-Presets für die Materialkontroll
 ### 15. Granularer JSON-Import und -Export
 Für das effiziente Flottenmanagement implementiert die Firmware eine konfigurierbare Im-/Export-Schnittstelle auf JSON-Basis über die integrierte Webapp:
 * **Selektiver Import via Kategorie-Filter:** Beim Einspielen der JSON-Konfigurationsdatei erlauben modulare Checkboxen das selektive Überschreiben spezifischer Datenklassen (z. B. Hardware-Kalibrierungsdaten vs. globale Systemeinstellungen).
-* **Zugangsdaten im Export:** WLAN- und Administratorpasswörter werden im aktuellen JSON-Export XOR-kodiert. Diese Kodierung ist keine sichere Verschlüsselung; Exportdateien sind vertraulich zu behandeln. Der Import akzeptiert auch Klartext-Profile.
+* **Zugangsdaten im Export:** Neue Exporte verschlüsseln nichtleere WLAN- und Administratorpasswörter authentifiziert mit AES-GCM (`aes:1:`) unter Verwendung eines abgeleiteten Flottenschlüssels. Der Import unterstützt auch Klartext und ältere `xor:`-Exporte. Empfangende Geräte benötigen für AES-Exporte denselben Flotten-Exportschlüssel und einen kompatiblen Firmwarestand; ältere Firmware kann das neue Format nicht entschlüsseln und möglicherweise als Klartext übernehmen.
 
 ---
 

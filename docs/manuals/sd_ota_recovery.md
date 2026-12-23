@@ -26,7 +26,7 @@ Der Tester besitzt einen Standard-SD-Kartensteckplatz. Sie können auch eine mic
 
 1. Schalten Sie den SVA-Fencing-Tester komplett **aus**.
 2. Schieben Sie die vorbereitete SD-Karte in den Kartenslot des Testers.
-3. Schalten Sie das Gerät **ein**.
+3. Halten Sie beim Einschalten den **Touchscreen gedrückt**, bis „Release touch to continue“ erscheint. Die SD-Karte wird bereits während der Berührung geprüft. Lassen Sie den Bildschirm los; nach Abschluss der Prüfung fährt das Gerät fort. Ab Firmware 0.8.2 wird der SD-Bootcheck ohne gehaltenen Touch übersprungen; ältere Firmware prüft beim Start automatisch.
 
 ### Was passiert auf dem Bildschirm?
 Der Tester erkennt die Update-Datei und zeigt Ihnen für **10 Sekunden** einen Dialog auf dem Display an:
@@ -50,14 +50,14 @@ Wenn Sie dasselbe Downgrade dreimal hintereinander durch Tippen auf „Start dev
 
 ### Ein übersprungenes Downgrade wieder anbieten
 
-Soll derselbe Downgrade wieder angeboten werden, schalten Sie den Tester aus, stecken die SD-Karte in einen PC und löschen im Stammverzeichnis ausschließlich die Datei `SVA_OTA_DISMISSED.txt`. Danach wird das Bundle beim nächsten Start wieder geprüft und angeboten.
+Soll derselbe Downgrade wieder angeboten werden, schalten Sie den Tester aus, stecken die SD-Karte in einen PC und löschen im Stammverzeichnis ausschließlich die Datei `SVA_OTA_DISMISSED.txt`. Halten Sie beim nächsten Einschalten den Touchscreen gedrückt, damit das Bundle wieder geprüft und angeboten wird.
 
 > Diese Datei hebt nur die Dreifach-Sperre für übersprungene Downgrades auf. Sie startet kein Update und ersetzt nicht die Force-Datei. Ein bereits erfolgreich installiertes Bundle derselben Version kann weiterhin als bereits angewendet erkannt werden.
 
 ### Ein Update erzwingen („Force Update“):
 Falls ein zulässiges Bundle erneut angewendet werden soll oder Sie den Bestätigungsdialog bewusst überspringen möchten:
 1. Erstellen Sie am PC eine leere Textdatei auf der SD-Karte und nennen Sie diese exakt: `SVA_OTA_FORCE.txt`.
-2. Stecken Sie die Karte in den ausgeschalteten Tester und starten Sie ihn.
-3. Das Gerät führt das Update nun **sofort und ohne Nachfrage** beim Starten aus. Die Datei wird vor dem Updateversuch automatisch gelöscht. Für einen weiteren Force-Update-Versuch muss sie deshalb erneut angelegt werden.
+2. Stecken Sie die Karte in den ausgeschalteten Tester und halten Sie beim Einschalten den Touchscreen gedrückt, bis der Hinweis zum Loslassen erscheint. Lassen Sie ihn anschließend los.
+3. Nach dem angeforderten SD-Bootcheck führt das Gerät das Update **ohne Nachfrage** aus. Die Datei wird vor dem Updateversuch automatisch gelöscht. Für einen weiteren Force-Update-Versuch muss sie deshalb erneut angelegt werden.
 
 Nutzen Sie `SVA_OTA_FORCE.txt` nur, wenn Sie genau wissen, welches Bundle sich auf der Karte befindet.

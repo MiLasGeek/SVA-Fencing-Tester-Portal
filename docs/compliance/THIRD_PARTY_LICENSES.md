@@ -1,93 +1,70 @@
 # Third-Party Components and Licenses
 
-The primary firmware and custom web application of the SVA-Fencing-Tester are proprietary and closed-source. 
+The firmware and web application contain third-party components. This inventory records the direct firmware libraries and direct webapp dependencies used for the 0.8.2+122 build. Build tools are listed separately from runtime components. Transitive dependencies may include additional notices.
 
-However, this project utilizes a variety of third-party open-source components, libraries, and frameworks within its compilation and build environments. The inventory below reflects the active components and their respective licenses.
-
-## Core Firmware / Toolchain
-
-| Component | Source / Package | License |
-| --- | --- | --- |
-| PlatformIO `espressif32` platform via pioarduino | `platform = https://github.com...` | Apache-2.0 |
-| Arduino-ESP32 framework | `framework-arduinoespressif32` | LGPL-2.1-or-later |
-| Arduino-ESP32 framework libraries | `framework-arduinoespressif32-libs` | LGPL-2.1-or-later |
-| mklittlefs tool | `tool-mklittlefs` | MIT |
-
-## PlatformIO Libraries
+## Firmware framework and build platform
 
 | Component | Version | License |
 | --- | --- | --- |
-| PsychicHttp | 2.1.1 | MIT |
+| pioarduino espressif32 platform | 55.03.312-1 | Apache-2.0 |
+| Arduino-ESP32 framework | 3.3.12 | LGPL-2.1-or-later |
+| ESP-IDF | 5.5.5 | Apache-2.0 |
+| mklittlefs | tool-mklittlefs | MIT |
+
+## Firmware libraries
+
+| Component | Version | License |
+| --- | --- | --- |
+| PsychicHttp | 2.2.0 | MIT |
 | TaskScheduler | 3.8.5 | BSD-2-Clause |
 | ArduinoJson | 7.4.3 | MIT |
-| ADS1115_WE | 1.5.5 | MIT |
+| ADS1115_WE | 1.5.8 | MIT |
 | ESP32Time | 2.0.6 | MIT |
 | CRC | 1.0.4 | MIT |
 | DS3232 | 0.6.1 | MIT |
 | I2C_EEPROM | 1.9.4 | MIT |
 | htcw_rmt_led_strip | 0.2.2 | MIT |
-| Sqlite Micro Logger | 1.2.0 | Apache-2.0 |
-| UrlEncode | transitive | MIT |
+| XPT2046_Touchscreen_TT | 1.8.1 | MIT |
 
-## Local / Vendored Libraries
-
-| Component | Location | License |
-| --- | --- | --- |
-| XPT2046_Touchscreen_TT | `lib/XPT2046_Touchscreen_TT` | MIT; the remaining source files `XPT2046_Touchscreen_TT.h/.cpp` carry the MIT permission notice from the Paul Stoffregen-based upstream |
-
-## Webapp Runtime Dependencies
+## Webapp direct dependencies
 
 | Component | Version | License |
 | --- | --- | --- |
-| Vue | 3.5.30 | MIT |
-| Vue Router | 5.0.4 | MIT |
-| Vue I18n | 11.3.0 | MIT |
-| Bootstrap | 5.3.7 | MIT |
-| bootstrap-icons-vue | 1.11.3 | MIT |
 | @popperjs/core | 2.11.8 | MIT |
+| bootstrap | 5.3.8 | MIT |
+| bootstrap-icons-vue | 1.11.3 | MIT |
 | mitt | 3.0.1 | MIT |
-| sortablejs | 1.15.7 | MIT |
-| spark-md5 | 3.0.2 | MIT or WTFPL |
 | pulltorefreshjs | 0.1.22 | MIT |
-| uPlot | 1.6.32 | MIT |
-| uplot-vue | 1.2.4 | MIT |
-| sass-embedded | 1.98.0 | MIT |
-| @intlify/message-resolver | 9.1.10 | MIT |
+| sass-embedded | 1.102.0 | MIT |
+| vue | 3.5.48 | MIT |
+| vue-i18n | 11.5.2 | MIT |
+| vue-router | 5.2.0 | MIT |
 
-## Webapp Build / Development Dependencies
+## Webapp build and development dependencies
 
 | Component | Version | License |
 | --- | --- | --- |
 | @eslint/js | 10.0.1 | MIT |
-| @intlify/unplugin-vue-i18n | 11.0.7 | MIT |
-| @tsconfig/node22 | 22.0.2 | MIT |
-| @types/bootstrap | 5.2.10 | MIT |
-| @types/node | 25.5.0 | MIT |
+| @tsconfig/node22 | 22.0.5 | MIT |
+| @types/bootstrap | 5.2.11 | MIT |
+| @types/node | 25.9.3 | MIT |
 | @types/pulltorefreshjs | 0.1.7 | MIT |
-| @types/sortablejs | 1.15.8 | MIT |
-| @types/spark-md5 | 3.0.5 | MIT |
-| @vitejs/plugin-vue | 6.0.5 | MIT |
-| @vue/eslint-config-typescript | 14.7.0 | MIT |
+| @vitejs/plugin-vue | 6.0.7 | MIT |
+| @vue/eslint-config-typescript | 14.8.0 | MIT |
 | @vue/tsconfig | 0.9.1 | MIT |
-| eslint | 10.1.0 | MIT |
-| eslint-plugin-vue | 10.8.0 | MIT |
-| globals | 17.4.0 | MIT |
+| eslint | 10.17.0 | MIT |
+| eslint-plugin-vue | 10.10.0 | MIT |
+| globals | 17.11.0 | MIT |
+| knip | 6.32.2 | ISC |
 | npm-run-all | 4.1.5 | MIT |
-| prettier | 3.8.1 | MIT |
-| sass | 1.98.0 | MIT |
-| sass-loader | 16.0.7 | MIT |
-| TypeScript | 5.9 | Apache-2.0 |
-| Terser | 5.46.1 | BSD-2-Clause |
-| Knip | 6.0.4 | ISC |
-| Vite | 8.0.2 | MIT |
+| prettier | 3.9.6 | MIT |
+| sass | 1.102.0 | MIT |
+| terser | 5.51.4 | BSD-2-Clause |
+| typescript | 5.9.3 | Apache-2.0 |
+| vite | 8.4.5 | MIT |
 | vite-plugin-compression | 0.5.1 | MIT |
 | vite-plugin-css-injected-by-js | 4.0.1 | MIT |
-| vue-eslint-parser | 10.x | MIT |
-| vue-tsc | 3.2.6 | MIT |
+| vue-eslint-parser | 10.4.1 | MIT |
+| vue-tsc | 3.3.10 | MIT |
 
-## Notes
-
-- This inventory is based on the package metadata and license files present in the current local project environment.
-- The web dependency sections reflect the direct production and development dependencies declared in `webapp/package.json`.
-- Transitive dependencies may introduce additional notices or obligations.
-- The proprietary license of the primary SVA-Fencing-Tester firmware does not affect or alter the original open-source licenses governing these third-party tools and components.
+The project’s proprietary components do not alter the licenses of the third-party components.

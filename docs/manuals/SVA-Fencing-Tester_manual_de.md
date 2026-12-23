@@ -464,7 +464,7 @@ Debug-Schnittstelle
 
 - Das Gerät besitzt einen SD-Kartenslot.
 - Screenshots können auf die SD-Karte geschrieben werden.
-- Später können möglicherweise weitere Funktionen wie zusätzliche Update- oder Serviceabläufe über die SD-Karte ergänzt werden.
+- Mit einer SD-Karte können Screenshots gespeichert und OTA-Updates oder Recovery ausgeführt werden.
 ### 8.8 Messanschlüsse
 
 #### 8.8.1 Messkanäle
@@ -1598,7 +1598,9 @@ Hinweise:
 
 ### Startdialog:
 
-### • Nach dem Start erscheint bei einer passenden Datei für zehn Sekunden ein Dialog. „Start device“ setzt den normalen Start fort; die zweite Schaltfläche führt je nach Versionsstand Upgrade, Downgrade oder Recover aus.
+### • Den Touchscreen beim Einschalten gedrückt halten, bis „Release touch to continue“ erscheint. Die SD-Karte wird bereits währenddessen geprüft; nach der Prüfung und dem Loslassen fährt das Gerät fort. Ohne gehaltenen Touch wird der SD-OTA-Bootcheck übersprungen.
+
+### • Wird eine passende Datei gefunden, erscheint für zehn Sekunden ein Dialog. „Start device“ setzt den normalen Start fort; die zweite Schaltfläche führt je nach Versionsstand Upgrade, Downgrade oder Recover aus.
 
 ### • Während des Updates das Gerät nicht ausschalten und die SD-Karte nicht entfernen.
 
@@ -1608,7 +1610,7 @@ Hinweise:
 
 ### • /SVA_OTA_APPLIED.txt wird nach erfolgreicher Installation angelegt und verhindert erneute Angebote für dieselbe oder eine ältere Version auf demselben Gerät.
 
-### • Die leere Datei /SVA_OTA_FORCE.txt erzwingt einmalig die Anwendung eines gültigen Bundles ohne Dialog. Sie wird vor dem Updateversuch gelöscht.
+### • Nach dem über Touch angeforderten SD-Bootcheck erzwingt die leere Datei /SVA_OTA_FORCE.txt einmalig die Anwendung eines gültigen Bundles ohne Dialog. Sie wird vor dem Updateversuch gelöscht.
 
 ### Ausführliche Service- und Recovery-Hinweise stehen im öffentlichen Projektportal unter docs/manuals/sd_ota_recovery.md.
 

@@ -22,6 +22,8 @@ Der Tester benötigt selbst keinen Internetzugang. Er stellt für die lokale Ger
 
 Ältere Bundles mit dem bisherigen FRAM-Format sind nicht kompatibel und werden nicht mehr angeboten. Installiere nur vollständige, ausdrücklich freigegebene OTA-Bundles.
 
+Ab Version 0.8.2 werden WLAN- und Administratorpasswörter in neuen Konfigurationsexporten mit AES-GCM geschützt. Aktualisiere das Zielgerät **vor** dem Import eines solchen Exports: Ältere Firmware kann das neue Format nicht entschlüsseln und möglicherweise als Klartext übernehmen. Der Import in 0.8.2 unterstützt weiterhin ältere XOR-Exporte und Klartext.
+
 ## `version.json` für die direkte Aktualisierung
 
 Die Geräte-Webapp liest die aktuelle Freigabe aus `version.json`. Damit der Button **Neueste Version laden** aktiv genutzt werden kann, benötigt `latest_release` zusätzlich zu den beschreibenden Feldern diese Werte:

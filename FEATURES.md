@@ -31,7 +31,7 @@ Die Netzansicht gibt zunächst einen Überblick über die Anschlüsse und ihre V
 * **Dual-WiFi-Modus (AP & Client):** Autarker Access Point für die Planche und Client-Mode zur komfortablen Einbindung ins Vereins-Netzwerk.
 * **Dynamische QR-Code-Kopplung:** Knopflose Verbindung per Scan direkt im Display (WiFi-AP-Connect, Webapp-Redirect via mDNS, Direktlink zum Public GitHub-Repo).
 * **JSON-Parameter-Klonen:** Vollständiger Export und Import aller Einstellungen zur sekundenschnellen Flottenprovisionierung. Granulare Auswahl der Datenklassen via Checkbox-Filter beim Import.
-* **Konfigurationsexport:** WLAN- und Administratorpasswörter werden im aktuellen JSON-Export XOR-kodiert; das ist keine sichere Verschlüsselung. Exportdateien sind daher vertraulich zu behandeln. Der Import akzeptiert auch Klartext-Profile.
+* **Konfigurationsexport:** WLAN- und Administratorpasswörter werden in neuen JSON-Exporten authentifiziert mit AES verschlüsselt. Der Import akzeptiert auch Klartext-Profile und ältere XOR-Exporte. Für verschlüsselte Exporte benötigen die Geräte denselben Flotten-Exportschlüssel.
 * **FIE-Preset-Import:** Signierte FIE-Presets können über die authentifizierte Weboberfläche importiert werden.
 
 ---

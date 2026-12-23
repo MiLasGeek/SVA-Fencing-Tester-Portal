@@ -1,13 +1,13 @@
 {
   "project": "SVA-Fencing-Tester",
   "latest_release": {
-    "version": "0.8.1+119",
-    "release_date": "2026-12-22",
-    "type": "Full-Bundle (Firmware + LittleFS)",
+    "version": "0.8.2+122",
+    "release_date": "2026-12-23",
+    "type": "Multi-target bundle (firmware + web files)",
     "file_extension": ".ota",
-    "filename": "SVA-Fencing-Tester.develop_0.8.1+119_2026-12-22_14_17.ota",
-    "download_url": "https://raw.githubusercontent.com/MiLasGeek/SVA-Fencing-Tester-Portal/main/bin/stable/SVA-Fencing-Tester.develop_0.8.1%2B119_2026-12-22_14_17.ota",
-    "sha256": "b27e603fc5f488859340668b372059ea983694fcc3ecad8f4227ba20bb9cebe5",
-    "changelog": "Development build 0.8.1+119 for N8R8 and N16R8 with updated firmware and web app. Earlier OTA builds are not compatible with the new FRAM format."
+    "filename": "SVA-Fencing-Tester.develop_0.8.2+122_2026-12-23_17_10.ota",
+    "download_url": "https://raw.githubusercontent.com/MiLasGeek/SVA-Fencing-Tester-Portal/main/bin/stable/SVA-Fencing-Tester.develop_0.8.2%2B122_2026-12-23_17_10.ota",
+    "sha256": "7882655cd10882927e9620df430349c70b46e8dfb0ac731e9e8c1cfc7ac669ad",
+    "changelog": "Development build 0.8.2+122 for N8R8 and N16R8. New password exports use AES-GCM; update receiving devices before importing them. SD OTA is requested by holding touch during startup. Earlier OTA builds with the previous FRAM format are incompatible."
   }
 }
