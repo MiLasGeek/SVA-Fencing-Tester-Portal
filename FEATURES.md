@@ -6,7 +6,8 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 
 ### 🔬 Messtechnik & Diagnose-Performance
 * **860-Hz-Echtzeit-Sampling:** Ultra-hochfrequente Abtastung zur lückenlosen Erfassung transienter Wackelkontakte im Millisekundenbereich.
-* **Dualer Messbereich (0,01 Ω bis 10 MΩ):** Hochpräzise Durchgangsprüfung ($< 10\,\Omega$ mit $0,01\,\Omega$ Auflösung) und hochohmige Isolationsüberwachung ($> 500\,\text{k}\Omega$) in einer einzigen Matrix.
+* **Durchgangs- und Isolationsprüfung:** Niederohmige Durchgangsprüfung und hochohmige Isolationsüberwachung in einer einzigen Matrix. Die Widerstandsanzeige reicht bis 2 MΩ.
+* **Abgestufte Isolationsanzeige:** Ab 10 kΩ wird die Anzeigeauflösung schrittweise gröber; ab 1 MΩ beträgt die Anzeigeschrittweite 100 kΩ. So steht bei der Isolationsprüfung eine gut ablesbare Einschätzung im Vordergrund.
 * **Präzise Widerstandsmessung:** Ratiometrische Messung mit 0,1-%-Referenzwiderständen bei Rev4 und individueller R0-Kalibrierung der Messpfade. Die interne ADC-Auflösung ist im niederohmigen Bereich feiner als 0,1 Ω; Messauflösung und absolute Genauigkeit sind unterschiedliche Eigenschaften.
 * **Prädiktiver Matrix-Scan:** Graphentheoretische Transitivitäts-Reduktion zur drastischen Verkürzung der physischen Abfragezyklen der N-zu-N-Kreuzmatrix.
 * **Sub-Matrix-Paarprüfung:** Gezielte Fokussierung der vollen ADC-Abtastrate auf ein einzelnes Adernpaar (z. B. A1-A2) zur dedizierten, hochauflösenden Fehlersuche.
@@ -17,7 +18,7 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 ### 🎨 Visuelle UI/UX & Bedienkomfort
 * **Asymmetrisches Fading (Fehler-Verstärker):** Visuelle Hold-Streckung für Mikrosekunden-Fehler (sofortiges hartes Rot bei Defekt, weiches Fade-out nach Stabilisierung). Abklingzeit einstellbar (*Off / Fast / Medium / Slow*).
 * **Topologie-identische Netz-Matrix:** 1:1 grafisches Abbild der physischen Buchsen auf dem Display. Kurzschlüsse und Adernvertauschungen werden als dynamische, farbcodierte Spline-Bögen direkt visualisiert.
-* **Duale Skalierungs-Balken mit Peak-Hold:** Lineare Anzeige für Durchgang ($0-10\,\Omega$) und logarithmische, invers gefüllte Darstellung für Isolation ($500\,\text{k}\Omega-10\,\text{M}\Omega$) inklusive dauerhafter Schlechtwert-Markierung.
+* **Duale Skalierungs-Balken mit Peak-Hold:** Lineare Anzeige für Durchgang und logarithmische, invers gefüllte Darstellung für Isolation inklusive dauerhafter Schlechtwert-Markierung.
 * **Flow-Free Gestensteuerung:** Intuitive Navigation in einer horizontalen UI-Landschaft via Wischen, Touch-Bereichen und Long-Clicks – optimiert für die Bedienung in der Halle.
 * **FIE-Preset-Transparenz:** Anzeige des aktiven Regelwerks im Display. Das Gerät prüft die Authentizität des FIE-Presets.
 

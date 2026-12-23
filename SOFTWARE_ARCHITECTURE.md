@@ -64,6 +64,8 @@ Die Firmware berechnet den Widerstand aus dem Verhältnis der Spannungen am Mess
 
 Der ADC-Messbereich wird passend zur Spannung gewählt. Bei kleinen Widerständen ermöglicht der empfindliche Bereich eine rechnerisch deutlich feinere interne Schrittweite als 0,1 Ω. Unter der vereinfachten Annahme von 4,00 V am Spannungsteiler und der aktuellen Bereichswahl bleibt die nominelle interne ADC-Schrittweite auch bis etwa 1 kΩ unter 0,1 Ω. Das beschreibt die Auflösung, nicht die absolute Messgenauigkeit.
 
+Bei der Isolationsprüfung passt die Oberfläche die Anzeigeauflösung dem Widerstandsbereich an. Ab 10 kΩ wird sie schrittweise gröber; ab 1 MΩ beträgt die Anzeigeschrittweite 100 kΩ. Bis zur Anzeigegrenze von 2 MΩ steht eine gut ablesbare Einschätzung der Isolation im Vordergrund.
+
 Aufgrund der Referenzwiderstände, der ratiometrischen Messung und der R0-Korrektur wird der absolute Messfehler im vorgesehenen Messbereich auf etwa 1 % oder weniger geschätzt. Dies ist eine technische Abschätzung, keine durch Vergleichsmessungen verifizierte Gerätespezifikation; insbesondere nahe 0 Ω können additive Fehler eine rein prozentuale Angabe bestimmen. Die bisherigen Vorserienerfahrungen zeigten keinen nennenswerten ADC-Offset oder Bedarf für eine erneute Kalibrierung. Die langfristige Stabilität ist noch durch weitere Vergleichsmessungen zu bestätigen.
 
 ### 9. Hochauflösende Einzelpaar-Abtastung (Sub-Matrix-Modus)
