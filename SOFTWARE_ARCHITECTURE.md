@@ -40,14 +40,14 @@ Die Flash-Topologie des ESP32-S3 ist strikt in funktionale Segmente unterteilt, 
 
 ---
 
-### 6. Unzerstörbares Werks-Dateisystem (FFat-Immutable-Partition)
-Die Systemarchitektur nutzt eine dedizierte, verschleißfreie Flash-Dateisystempartition (FFat) zur Speicherung der unveränderlichen System-Assets. FIE-Werkspresets, Systemspezifikationen und Custom-Vereinslogos sind direkt in diesem partitionsbasierten Speichersegment verankert. Diese Immutable-Struktur ist fest an den OTA-Update-Pfad gekoppelt, wodurch ein unzerstörbarer System-Fallback (Factory Reset) bei Datenkorruption des externen flüchtigen Speichers systemisch garantiert ist.
+### 6. Dateisystem und FIE-Preset
+Das aktive FIE-Preset liegt authentifiziert in der FFat-Partition `cfg`. Ein mit der Webapp im LittleFS ausgeliefertes, signiertes Standardpreset dient als Rückfallmöglichkeit. Flash-Dateisysteme sind weder verschleißfrei noch unveränderlich; die Flash-Verschlüsselung schützt die Partitionen `cfg` und `webapp` nicht.
 
 ---
 
 ### 7. Unified-Firmware mit I²C-Autoscan & Fallback-Logik
 Die Firmware führt beim Systemstart einen automatischen Peripheriescan durch und adaptiert vorhandene Hardware-Topologien dynamisch zur Laufzeit:
-* **Modulare Bestückungsvarianten:** Das System erkennt das Fehlen von RTC (Fallstand: keine Uhrzeit), sekundärem ADC (Wechsel von Parallelsampling auf sequenzielles Time-Multiplexing) oder FRAM (Wechsel auf EEPROM/Flash) und schaltet die Systemlogik verzögerungsfrei in den jeweiligen Fallback-Modus.
+* **Modulare Bestückungsvarianten:** Die Firmware prüft beim Start die vorhandene Peripherie. Für fehlendes FRAM existiert kein automatischer Wechsel auf EEPROM oder Flash; FRAM wird für die geschützte Gerätekonfiguration benötigt.
 * **Vollständige Abwärtskompatibilität:** Durch die Abfrage historischer I²C-Adressen (z. B. 0x2F für Digital-Potentiometer oder 0x68 für ältere RTC-Typen) bleibt ein einziger, einheitlicher Release-Build über alle Hardware-Generationen hinweg (Rev 2.0 bis Rev 4.0) plattformübergreifend lauffähig.
 ---
 
@@ -95,18 +95,18 @@ Jeder Messmodus verfügt über vollständig unabhängig konfigurierbare Signalis
 
 ---
 
-### 14. FIE-Preset-Validierung & Sabotageschutz
-Zur Einhaltung internationaler Wettkampfstandards implementiert die Firmware eine manipulationssichere Preset-Validierungs-Engine für die Materialkontrolle:
-* **Permanentes Visuelles FIE-Feedback:** Das aktiv geladene FIE-Regelwerk mitsamt den exakten physikalischen Grenzwerten wird permanent transparent im UI dargestellt. Dies sichert eine unanfechtbare Nachvollziehbarkeit bei offiziellen Waffenkontrollen auf Turnieren.
-* **Read-Only Firmware-Lock:** Die Kern-Grenzwerte sind im Firmware-Image als unveränderliche Read-Only-Konstanten fest verankert und hardwareseitig über die aktive Flash-Verschlüsselung (Flash Encryption) gegen jegliche lokale oder physische Manipulation geschützt. 
-* **Zentralisiertes Webapp-Update:** Zukünftige offizielle Regeländerungen des Internationalen Fechtverbandes (FIE) können ohne Hardware-Modifikationen über die integrierte Webapp per passwortgeschütztem Over-the-Air-Update (OTA) eingespielt und im FRAM dynamisch aktualisiert werden.
+### 14. FIE-Preset-Validierung
+Die Firmware prüft die Authentizität von FIE-Presets für die Materialkontrolle:
+* **FIE-Feedback:** Das aktiv geladene Regelwerk wird im UI angezeigt.
+* **Preset-Speicherung:** Das aktive signierte Preset liegt im Dateisystem; ein signiertes Standardpreset dient als Rückfallmöglichkeit. Flash Encryption allein bietet keinen vollständigen Schutz vor physischer Manipulation.
+* **Preset-Import:** Ein signiertes FIE-Preset kann über die authentifizierte Webapp importiert werden.
 
 ---
 
-### 15. Granulares JSON-Parameter-Framework & Asymmetrischer Krypto-Import
+### 15. Granularer JSON-Import und -Export
 Für das effiziente Flottenmanagement implementiert die Firmware eine konfigurierbare Im-/Export-Schnittstelle auf JSON-Basis über die integrierte Webapp:
 * **Selektiver Import via Kategorie-Filter:** Beim Einspielen der JSON-Konfigurationsdatei erlauben modulare Checkboxen das selektive Überschreiben spezifischer Datenklassen (z. B. Hardware-Kalibrierungsdaten vs. globale Systemeinstellungen).
-* **Asymmetrische Credential-Sicherheit:** WiFi-Zugangsdaten (SSID/Passwort) werden beim Export aus dem Gerät kryptografisch verschlüsselt in die JSON-Struktur eingebunden. Der Import-Parser akzeptiert zur vereinfachten Erstprovisionierung neuer Geräte über den Administrations-PC jedoch auch unverschlüsselte Klartext-JSON-Profile.
+* **Zugangsdaten im Export:** WLAN- und Administratorpasswörter werden im aktuellen JSON-Export XOR-kodiert. Diese Kodierung ist keine sichere Verschlüsselung; Exportdateien sind vertraulich zu behandeln. Der Import akzeptiert auch Klartext-Profile.
 
 ---
 

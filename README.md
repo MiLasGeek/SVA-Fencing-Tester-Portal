@@ -55,9 +55,9 @@ Der SVA-Fencing-Tester (Revision 4.0) bricht mit traditionellen Messgeräte-Konz
 Dieses Projekt ist auf Code-Ebene Closed-Source. Es werden keine Quellcodes oder editierbaren Elektronik-Layouts veröffentlicht. Zum Schutz vor Manipulationen, zum Erhalt der Turniertransparenz bei Waffenkontrollen und zur Abwehr von Reverse Engineering greift folgende Architektur:
 
 * **Hybrid-Updates über Client-Brücke:** Die Geräte arbeiten im Messbetrieb komplett offline und strahlen einen eigenen WLAN-Access-Point aus. Der Abgleich erfolgt über den Browser des Endgeräts (Smartphone/PC), welcher die Update-Datei von GitHub lädt und lokal per Webapp auf den Tester überträgt. Alternativ ist ein Offline-Update via microSD-Karte möglich.
-* **All-in-One Custom Bundle:** Updates werden als verschlüsseltes Kombi-Paket bereitgestellt, welches die Firmware, das LittleFS-Dateisystem (inkl. der komprimierten Webapp `webapp.gz`) und ein schlankes Geräte-Handbuch enthält.
-* **Automatischer Failsafe (Recovery Mode):** Die Integrität des Filesystems wird beim Systemstart geprüft. Fehlt die `webapp.gz` im Flash oder ist sie beschädigt, lädt der ESP32 automatisch einen autarken, minimalistischen Notfall-Webserver. Die Weboberfläche zur Rettung ist im Fehlerfall direkt über **`http://192.168.4.1`** erreichbar.
-* **Hardware-Sicherheit:** Die Releasekonfiguration nutzt die hardwareseitige AES-Verschlüsselung des ESP32-S3 (Flash Encryption). Sie schützt die Vertraulichkeit der Flash-Inhalte, ersetzt jedoch keinen hardwareseitig erzwungenen Secure Boot oder physischen Manipulationsschutz. Die genaue Grenze ist in der Compliance-Dokumentation beschrieben.
+* **Kombiniertes Update-Paket:** Das OTA-Bundle enthält Firmware und Webapp-Dateien. Die Firmware-Nutzdaten sind verschlüsselt und authentifiziert; die gemeinsam genutzten Webapp-Dateien sind im Bundle nicht transportverschlüsselt.
+* **Recovery-Modus:** Eine integrierte Wiederherstellungsseite ist unter `/recover` auf der Geräteadresse erreichbar. Fehlen benötigte Dateien der Webapp, kann die integrierte Oberfläche zur Wiederherstellung dienen.
+* **Hardware-Sicherheit:** Die Releasekonfiguration nutzt die Flash-Verschlüsselung des ESP32-S3 für ausgewählte Bereiche, darunter Firmware und Bootloader. Die Datenpartitionen `cfg` und `webapp` sind nicht flashverschlüsselt. Secure Boot ist nicht aktiviert; Einzelheiten stehen in der Compliance-Dokumentation.
 
 ---
 

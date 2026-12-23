@@ -45,13 +45,13 @@ A small number of documented units in the field is appropriate for that evaluati
 The SVA-Fencing-Tester (Rev 2 / Rev 4) is being developed according to "Security by Design" principles. The following describes the intended architecture and must be validated against the final hardware, firmware, update process and applicable CRA requirements:
 
 * **Data Minimization / No Tag Database:** The system does not collect, process, or store personal user data, fencing-club metrics, user profiles, or a database of RFID tags. A device loss therefore primarily represents the loss of the physical tester, rather than a disclosure of personal or membership data.
-* **Flash Encryption & Release-Content Confidentiality:** The ESP32 release configuration uses Flash Encryption to protect firmware and compiled secrets against direct flash readout. Together with the encrypted proprietary OTA container, it protects release contents at rest and during the controlled update workflow. Secure Boot is not part of the current product profile.
+* **Flash Encryption & Release-Content Confidentiality:** The ESP32 release configuration uses Flash Encryption for selected areas, including firmware and bootloader. The `cfg` and `webapp` data partitions are not flash-encrypted. OTA firmware payloads are encrypted and authenticated; the shared web files are not transport-encrypted. Secure Boot is not part of the current product profile.
 * **Runtime Key Isolation and External RAM:** Cryptographic key material is held only in internal SRAM during its required lifetime and is not intentionally copied into PSRAM, JSON objects, logs, exports or persistent records. Larger transient payloads, such as web/API JSON buffers, may use PSRAM. Where the target enables external-memory encryption, transfers to and from external PSRAM are transparently encrypted; this protects the memory bus and a physical PSRAM read-out, but does not turn PSRAM into a key store.
 * **Production Debug Lockdown:** The release-provisioning profile permanently disables unused pad-JTAG and USB-JTAG interfaces. Together with Flash Encryption, this raises the effort required to extract release code or transient secrets. This boundary is intended to resist ordinary physical access; it is not a claim of resistance to invasive laboratory attacks.
 * **FRAM-to-ESP Binding / Cloning Resistance:** During provisioning, the technical FRAM identity is cryptographically bound to the immutable ESP eFuse MAC. A random salt and a private HMAC-based binding tag are stored instead of the raw MAC; the binding key is neither stored in FRAM nor published. A copied FRAM record therefore does not pass normal startup on a different ESP. This binding is an integrity and cloning-resistance control, not a substitute for physical tamper protection.
 * **Identifier Handling:** The device MAC is not retained as a raw identifier in FRAM. The salted binding tag allows the firmware to verify the hardware association without making an FRAM dump self-explanatory.
-* **Wi-Fi Credentials and Configuration Export:** Wi-Fi passwords are not displayed by the device and are not emitted as plain values in a standard configuration export. Credential-bearing exports are protected separately from the persistent FRAM protection and this export protection is not represented as a substitute for authenticated storage encryption. Network names (SSIDs) are not treated as credentials and may remain visible where they are required to identify configured or available networks.
-* **Local Device Access Point:** The device's own Wi-Fi access point is an intentional local-service interface for commissioning and use of the web application. Its network name is necessarily discoverable in radio range; access credentials remain protected and are not disclosed through the normal user interface or standard configuration export.
+* **Wi-Fi Credentials and Configuration Export:** In the current release, Wi-Fi and administrator passwords in configuration exports are XOR-obfuscated, not securely encrypted. Treat export files as sensitive. The import also accepts plaintext credentials. Network names (SSIDs) may remain visible.
+* **Local Device Access Point:** The device's own Wi-Fi access point is an intentional local-service interface for commissioning and use of the web application. Its network name is necessarily discoverable in radio range. Configuration exports containing access credentials must be treated as sensitive.
 * **FRAM Parameter Encryption:** Persistent parameters in external FRAM use device-bound, authenticated encryption. CRC-protected alternating records additionally preserve integrity and power-loss resilience. The login feature and all functions that change protected settings are coupled to this storage protection.
 * **Minimized Attack Surface (No OS / No FTP):** The device does not run a generic operating system (No OS overhead). High-risk legacy protocols like FTP, Telnet, or SSH are completely omitted.
 * **No Internet Routing:** The device operates exclusively as a local, air-gapped server. It features no network forwarding, no internet gateway routing, and cannot connect to external cloud services.
@@ -71,7 +71,7 @@ This is a working risk assessment for the released product profile, not a final 
 | Scenario | Foreseeable impact | Design treatment and residual limitation |
 | --- | --- | --- |
 | Loss or theft of a tester | Physical loss of the tester; no intended disclosure of personal data or an on-device tag database | Data minimization limits the stored data set. Hardware-bound FRAM protection and encrypted flash raise the effort required to reuse copied storage. The device is not a physical anti-theft system and an opened, modified unit is outside the supported configuration. |
-| Read-out of a saved Wi-Fi configuration or backup | Exposure of a local Wi-Fi password | Passwords are not shown in the normal device interface or emitted as plain values in the standard export; credential-bearing exports and persistent parameters receive separate protection. SSIDs remain visible by design and must not be treated as secrets. |
+| Read-out of a saved Wi-Fi configuration or backup | Exposure of a local Wi-Fi password | Persistent FRAM parameters are separately protected. Passwords in the current export are XOR-obfuscated, not securely encrypted; protect exported files accordingly. SSIDs remain visible by design. |
 | Discovery of the device access point | Discovery of the local service network name | The AP exists deliberately for local operation. Its visible SSID is not a credential; access remains subject to the configured local access protection. The device does not route traffic to the Internet or provide cloud access. |
 | Repurposing as a surveillance device or remotely controllable actuator | Misuse of device capabilities against people, networks or connected equipment | The released hardware has no microphone, camera, remote-control service or control of external mains loads. A modified device would be outside the released hardware, firmware and conformity configuration. |
 | Remote misuse as a botnet node or Internet attack relay | Abuse of a compromised device against third parties | The device offers no Internet routing, cloud connection, NTP, FTP or autonomous remote-service function. Its externally reachable surface is limited to explicitly registered local web/API endpoints, including the activity-ping; the controlled firmware and update paths reduce the risk of installing unapproved network functionality. |
@@ -82,24 +82,15 @@ This is a working risk assessment for the released product profile, not a final 
 
 ---
 
-## 📦 Proprietary Encrypted OTA Bundle Format (SVA-Container)
+## 📦 OTA Bundle Format (SVA-Container)
 
-To protect release contents and maintain a controlled update workflow, the SVA-Fencing-Tester uses an encrypted, proprietary bundle format (`.ota`).
-
-Unencrypted firmware binaries (`.bin`) or raw file system images are never distributed publicly and will be automatically rejected by the device's bootloader.
+The SVA-Fencing-Tester distributes updates in a combined `.ota` bundle. Firmware payloads are encrypted and authenticated; shared web assets are not transport-encrypted.
 
 ### 🛡️ Core Security Layers of the `.ota` Container:
 
-1. **Cryptographic Encapsulation (Container Encryption):**
-   The firmware payload and LittleFS system assets (webapp and lite manual) are packed into a proprietary container using a private cryptographic routine prior to deployment on the `main` branch. The intended protection against extraction or unauthorised modification depends on the implemented cryptography, key management and final release configuration.
-2. **Integrity & Origin Validation:**
-   Before executing any flash sequence, the device validates the structure, header signatures, and checksums of the custom bundle. Modified, corrupted, or third-party tampered files are rejected by the main updater and recovery server.
-3. **Intellectual Property Protection:**
-   This closed distribution workflow is intended to protect the integrity of released update bundles and the project's proprietary implementation.
-
----
-
-*Note for the Testing Phase: The files deployed to the public `main` branch during the current 'Under Construction' phase contain purely non-functional dummy datasets to validate the download, storage routing, and parsing logic of the device webapp.*
+1. **Firmware payload:** The device verifies and decrypts the selected firmware payload using AES-256-GCM during the update.
+2. **Web assets:** The updater checks web data using CRC to detect accidental corruption. CRC does not authenticate the origin or provide cryptographic protection against modification.
+3. **Recovery:** The integrated recovery interface provides an update path if the main webapp cannot be loaded.
 
 ---
 

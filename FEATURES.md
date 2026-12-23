@@ -18,7 +18,7 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 * **Topologie-identische Netz-Matrix:** 1:1 grafisches Abbild der physischen Buchsen auf dem Display. Kurzschlüsse und Adernvertauschungen werden als dynamische, farbcodierte Spline-Bögen direkt visualisiert.
 * **Duale Skalierungs-Balken mit Peak-Hold:** Lineare Anzeige für Durchgang ($0-10\,\Omega$) und logarithmische, invers gefüllte Darstellung für Isolation ($500\,\text{k}\Omega-10\,\text{M}\Omega$) inklusive dauerhafter Schlechtwert-Markierung.
 * **Flow-Free Gestensteuerung:** Intuitive Navigation in einer horizontalen UI-Landschaft via Wischen, Touch-Bereichen und Long-Clicks – optimiert für die Bedienung in der Halle.
-* **FIE-Preset-Transparenz:** Permanente Visualisierung des aktiven Regelwerks im Display. Manipulationssicherer Sabotageschutz (Read-Only Firmware-Lock) auf Geräteebene.
+* **FIE-Preset-Transparenz:** Anzeige des aktiven Regelwerks im Display. Das Gerät prüft die Authentizität des FIE-Presets.
 
 ---
 
@@ -26,8 +26,8 @@ Der SVA-Fencing-Tester (Revision 4.0) ist ein ultrakompaktes, proprietäres Prü
 * **Dual-WiFi-Modus (AP & Client):** Autarker Access Point für die Planche und Client-Mode zur komfortablen Einbindung ins Vereins-Netzwerk.
 * **Dynamische QR-Code-Kopplung:** Knopflose Verbindung per Scan direkt im Display (WiFi-AP-Connect, Webapp-Redirect via mDNS, Direktlink zum Public GitHub-Repo).
 * **JSON-Parameter-Klonen:** Vollständiger Export und Import aller Einstellungen zur sekundenschnellen Flottenprovisionierung. Granulare Auswahl der Datenklassen via Checkbox-Filter beim Import.
-* **Asymmetrische Credential-Sicherheit:** Verschlüsselte WiFi-Zugangsdaten im JSON-Export bei gleichzeitiger Akzeptanz von Klartext-Profilen zur Erstkonfiguration am PC.
-* **Zentralisiertes Webapp-Update:** Passwortgeschütztes Over-the-Air-Update (OTA) für künftige FIE-Regelanpassungen direkt über den Browser.
+* **Konfigurationsexport:** WLAN- und Administratorpasswörter werden im aktuellen JSON-Export XOR-kodiert; das ist keine sichere Verschlüsselung. Exportdateien sind daher vertraulich zu behandeln. Der Import akzeptiert auch Klartext-Profile.
+* **FIE-Preset-Import:** Signierte FIE-Presets können über die authentifizierte Weboberfläche importiert werden.
 
 ---
 
